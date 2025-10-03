@@ -1,4 +1,29 @@
-# React + TypeScript + Vite
+
+# Reto Técnico — Optimización, i18n (A11y) y Pruebas con Jest en React
+
+## Entregables
+
+### Optimización de imágenes
+- Se identificó la imagen LCP (header) y se optimizó con preload y srcset en `index.html` y `App.tsx`.
+- Imágenes no críticas usan `loading="lazy"`.
+- Evidencia: ejecutar Lighthouse antes y después para comparar el LCP.
+
+### Internacionalización (i18n) y Accesibilidad
+- Se integró `react-i18next` con detección automática de idioma y selector manual (EN/ES).
+- Todos los textos principales y placeholders están traducidos.
+
+### Pruebas con Jest
+- 1 prueba de servicio HTTP mockeado (`rickAndMortyService.test.ts`).
+- 1 prueba de componente accesible (`SearchBar.test.tsx`).
+- 1 prueba de integración componente+servicio+mock (`rickAndMortyIntegration.test.tsx`).
+- Para ejecutar: `npx jest --passWithNoTests`
+
+### Notas técnicas
+- Se usó Vite + React + TypeScript.
+- Se adaptó la configuración para soportar imports de imágenes y pruebas con Jest.
+- Ver código fuente para detalles de implementación.
+
+---
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 

@@ -1,11 +1,18 @@
-import React, { useState } from 'react';
+import * as React from 'react';
+import { useState } from 'react';
+
 
 interface SearchBarProps {
   onSearch: (query: string) => void;
   isLoading?: boolean;
+  placeholder?: string;
 }
 
-const SearchBar: React.FC<SearchBarProps> = ({ onSearch, isLoading = false }) => {
+import { useTranslation } from 'react-i18next';
+
+const SearchBar: React.FC<SearchBarProps> = (props) => {
+  const { onSearch, isLoading = false, placeholder } = props;
+  const { t } = useTranslation();
   const [query, setQuery] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -26,7 +33,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ onSearch, isLoading = false }) =>
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search for characters..."
+            placeholder={placeholder || t('searchPlaceholder')}
             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
             disabled={isLoading}
           />
@@ -43,7 +50,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ onSearch, isLoading = false }) =>
           onClick={handleSubmit}
           className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:bg-blue-300 transition-colors cursor-pointer"
         >
-          Search
+          {t('searchPlaceholder')}
         </div>
       </div>
     </form>
